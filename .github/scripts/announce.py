@@ -128,7 +128,16 @@ def note_text(post, network, link_in_text=True):
         return full
     more = f"… {post['url']}"
     room = limit - len(more) - (len(tail) + 2 if tail else 0)
-    words = post["text"][: max(room, 0)].rsplit(" ", 1)[0].rstrip()
+    if room < 0 and post["quote"]:
+        # The quote alone is too long: cut the quote short instead (keeping
+        # who said it) and put the note's address after it
+        quote, cite = re.fullmatch(r"“(.*)”(\n— .*)?", post["quote"], re.S).groups()
+        cite = cite or ""
+        after = "\n\n".join(x for x in (post["link"] if link_in_text else "", post["url"]) if x)
+        room = limit - len(after) - len(cite) - 5  # “…” and a blank line
+        quote = quote[: max(room, 0)].rsplit(" ", 1)[0].rstrip(" ,;:")
+        return f"“{quote}…”{cite}\n\n{after}"
+    words =post["text"][: max(room, 0)].rsplit(" ", 1)[0].rstrip()
     return "\n\n".join(x for x in (words + more, tail) if x)
 
 
