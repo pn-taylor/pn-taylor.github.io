@@ -3,7 +3,7 @@ category: general
 post_to_socials: true
 featured_image: '/images/blog_images/wfh_morguefile.jpg'
 title: Onwards To Another Year
-tags: [roundup, life, thoughts, update, 2026]
+tags: [roundup, life, thoughts, update, "2026"]
 date: 2026-12-31 15:44:01 +1100
 ---
 I honestly wasn't sure if was going to post a yearly roundup this year. Mostly because I genuinely feel like I've not done that much this year. On the other hand, if I really think about it, I've probably been more busy in life that I give myself credit for. There's been a fair bit on when I actually look back at the year and I really should keep in the habit of posting every now and again even if it's just to keep my writing vaguely up to snuff.
