@@ -329,6 +329,61 @@
 	margin: 0 auto;
 }
 
+// Images the text wraps around, e.g. ![Alt](/images/x.jpg){: .float-right}
+// On phones they stay full width above their text.
+.single {
+
+	// journal.js moves each image out of its paragraph into a full-width
+	// .image-wrap, so give that the text column's width or the image would
+	// sit outside the text it wraps
+	.image-wrap:has(> .float-left, > .float-right) {
+
+		@include mq(tabletl) {
+			max-width: 80%;
+		}
+
+		@include mq(laptop) {
+			max-width: 75%;
+		}
+
+		@include mq(desktop) {
+			max-width: 70%;
+		}
+	}
+
+	img.float-left,
+	img.float-right {
+		margin-bottom: 20px;
+
+		@include mq(tabletp) {
+			width: 40%;
+			margin-top: 6px;
+			margin-bottom: 30px;
+		}
+	}
+
+	img.float-left {
+
+		@include mq(tabletp) {
+			float: left;
+			margin-right: 30px;
+		}
+	}
+
+	img.float-right {
+
+		@include mq(tabletp) {
+			float: right;
+			margin-left: 30px;
+		}
+	}
+
+	// A new section starts below any image still wrapping the last one
+	h2, h3, h4, hr {
+		clear: both;
+	}
+}
+
 .video {
 	position: relative;
 	width: 100%;
